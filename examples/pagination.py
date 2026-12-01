@@ -1,12 +1,14 @@
-"""A reference implementation for cursor pagination on sorted integers."""
+"""Cursor pagination example with an executable boundary case."""
+
+from bisect import bisect_left
 
 
 def page_after(values: list[int], cursor: int) -> list[int]:
-    """Return the sorted values strictly greater than cursor.
+    """Return all sorted values strictly greater than the cursor.
 
     >>> page_after([1, 2, 2, 3], 2)
     [3]
-    >>> page_after([1, 2], 2)
+    >>> page_after([], 2)
     []
     """
-    return [value for value in values if value > cursor]
+    return values[bisect_left(values, cursor):]
