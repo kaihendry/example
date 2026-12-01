@@ -1,6 +1,6 @@
 """Cursor pagination example with an executable boundary case."""
 
-from bisect import bisect_left
+from bisect import bisect_right
 
 
 def page_after(values: list[int], cursor: int) -> list[int]:
@@ -11,7 +11,4 @@ def page_after(values: list[int], cursor: int) -> list[int]:
     >>> page_after([], 2)
     []
     """
-    start = bisect_left(values, cursor)
-    if start < len(values) and values[start] == cursor:
-        start += 1
-    return values[start:]
+    return values[bisect_right(values, cursor):]
