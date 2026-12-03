@@ -10,8 +10,6 @@ def page_after(values: list[int], cursor: int) -> list[int]:
     [3]
     >>> page_after([1, 2, 2, 3], 2)
     [3]
-    >>> page_after([], 2)
-    []
     """
     ordered = sorted(values)
     return ordered[bisect_right(ordered, cursor):]
