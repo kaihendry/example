@@ -4,11 +4,14 @@ from bisect import bisect_right
 
 
 def page_after(values: list[int], cursor: int) -> list[int]:
-    """Return all sorted values strictly greater than the cursor.
+    """Return all values strictly greater than the cursor, in ascending order.
 
+    >>> page_after([3, 1, 2, 2], 2)
+    [3]
     >>> page_after([1, 2, 2, 3], 2)
     [3]
     >>> page_after([], 2)
     []
     """
-    return values[bisect_right(values, cursor):]
+    ordered = sorted(values)
+    return ordered[bisect_right(ordered, cursor):]
